@@ -1,0 +1,58 @@
+{
+ "id": "/garbadrome/",
+ "name": "Garbadrome, le jeu du garba",
+ "short_name": "Garbadrome",
+ "description": "Tiens ton stand de garba à Abidjan : coupe les condiments, fris le thon et sers vite, avant que les clients s’énervent. Jeu gratuit, sans compte.",
+ "lang": "fr",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1c1222",
+ "theme_color": "#1c1222",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "img/capture-1.png",
+   "sizes": "540x1040",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "On sert les clients au comptoir"
+  },
+  {
+   "src": "img/capture-2.png",
+   "sizes": "540x1040",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Le thon dans l’huile"
+  },
+  {
+   "src": "img/capture-3.png",
+   "sizes": "540x1040",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "La pêche du matin"
+  }
+ ]
+}

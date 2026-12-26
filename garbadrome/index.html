@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Garbadrome, le jeu du garba</title>
+<meta name="description" content="Tiens ton stand de garba à Abidjan : coupe les condiments, fris le thon et sers vite, avant que les clients s’énervent. Jeu gratuit, sans compte.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c1222">
+<link rel="canonical" href="https://oden225.github.io/garbadrome/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Garbadrome">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Garbadrome">
+<meta property="og:title" content="Garbadrome, le jeu du garba">
+<meta property="og:description" content="Tiens ton stand de garba à Abidjan : coupe les condiments, fris le thon et sers vite, avant que les clients s’énervent. Jeu gratuit, sans compte.">
+<meta property="og:url" content="https://oden225.github.io/garbadrome/">
+<meta property="og:image" content="https://oden225.github.io/garbadrome/img/lien.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1222;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);color:#fff1cf;font:600 17px/1.4 "Trebuchet MS",system-ui,sans-serif}
+#jeu{width:100%;height:100%;touch-action:none}
+#jeu canvas{display:block;image-rendering:pixelated;touch-action:none}
+#chargement{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#1c1222;transition:opacity .35s;text-align:center;padding:24px}
+#chargement.fini{opacity:0;pointer-events:none}
+#chargement b{font-size:34px;line-height:1.05;color:#ffb02e}
+#rail{width:200px;height:12px;border:3px solid #ff8a1f;padding:1px}
+#barre{height:100%;width:4%;background:#ffe07a}
+#chargement img{width:96px;height:96px;border-radius:22px;image-rendering:pixelated;animation:saut 1.1s ease-in-out infinite}
+@keyframes saut{0%,100%{transform:translateY(0)}45%{transform:translateY(-9px)}}
+#barre{width:2%;transition:width 9s cubic-bezier(.1,.6,.3,1)}
+@media (prefers-reduced-motion:reduce){#chargement img{animation:none}}
+</style>
+<script>
+window.GARBA = { adresse: "https://oden225.github.io/garbadrome/", invite: null, f: {"img/boisson.json":"img/boisson-4c817c3f.json","img/boisson.png":"img/boisson-f5252c4a.webp","img/planche.json":"img/planche-0e873637.json","img/planche.png":"img/planche-f719cd42.webp","img/rue_matin.png":"img/rue_matin-20f85a72.webp","img/rue_matin_chaleur.png":"img/rue_matin_chaleur-868b105d.webp","img/rue_matin_harmattan.png":"img/rue_matin_harmattan-54a8de7d.webp","img/rue_matin_pluie.png":"img/rue_matin_pluie-e3513e32.webp","img/rue_midi.png":"img/rue_midi-54a65e29.webp","img/rue_midi_chaleur.png":"img/rue_midi_chaleur-0f9dd3df.webp","img/rue_midi_harmattan.png":"img/rue_midi_harmattan-c429708c.webp","img/rue_midi_pluie.png":"img/rue_midi_pluie-d71f6201.webp","img/rue_nuit.png":"img/rue_nuit-42bcc001.webp","img/rue_nuit_chaleur.png":"img/rue_nuit_chaleur-2e829c24.webp","img/rue_nuit_harmattan.png":"img/rue_nuit_harmattan-1e96705e.webp","img/rue_nuit_pluie.png":"img/rue_nuit_pluie-6f236fd4.webp","img/rue_soir.png":"img/rue_soir-8117d191.webp","img/rue_soir_chaleur.png":"img/rue_soir_chaleur-255cccb5.webp","img/rue_soir_harmattan.png":"img/rue_soir_harmattan-9d9513e2.webp","img/rue_soir_pluie.png":"img/rue_soir_pluie-dfd88d43.webp","img/sorties.json":"img/sorties-e5959627.json","img/sorties.png":"img/sorties-ba8b71aa.webp","img/table.json":"img/table-aeb75a8e.json","img/table.png":"img/table-fd961c36.webp","son/balafon.mp3":"son/balafon-a0dedd2a.mp3","son/sons.mp3":"son/sons-7778191e.mp3"} };
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); GARBA.invite = e; dispatchEvent(new Event('garba-invite')); });
+addEventListener('garba-pret', () => { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); });
+</script>
+</head>
+<body>
+<div id="jeu"></div>
+<div id="chargement" role="status"><img src="icons/icon-192.png" alt=""><b>Garbadrome</b><div id="rail"><div id="barre"></div></div><span id="mot">On allume le feu…</span></div>
+<noscript>Ce jeu a besoin de JavaScript pour fonctionner.</noscript>
+<script>
+requestAnimationFrame(() => requestAnimationFrame(() => { document.getElementById('barre').style.width = '20%'; }));
+{ const m = document.getElementById('mot'); window.souci = (t) => { if (document.body.contains(m)) m.textContent = t; };
+  setTimeout(() => souci('C’est long… Vérifie ta connexion, puis recharge la page.'), 45000); }
+</script>
+<script defer src="a/phaser-66348b1b.js" onerror="souci('Le moteur du jeu n’a pas pu se charger. Vérifie ta connexion, puis recharge la page.')"></script>
+<script type="module" src="a/jeu-2b9ede62.js"></script>
+</body>
+</html>
